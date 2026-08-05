@@ -8,6 +8,18 @@ Repository: https://github.com/leocagli/auditline-treasury
 
 Demo video: [docs/demo.mp4](docs/demo.mp4)
 
+Proof: [PROOF.md](PROOF.md)
+
+## Proof summary
+
+| Proof artifact | Link / command | Status |
+| --- | --- | --- |
+| Demo video | [docs/demo.mp4](docs/demo.mp4) | Ready |
+| Console proof | `node scripts/proof-run.mjs` | Reproducible |
+| Public observer hiding amount | `Public Ledger` tab | Ready |
+| Scoped disclosure | `Auditor` tab | Ready |
+| Stellar CT/SPP tx hash | Not claimed | Pending real integration |
+
 ## What is working now
 
 - Enterprise treasury UI for private payroll, vendor settlement and RWA coupon flows.
