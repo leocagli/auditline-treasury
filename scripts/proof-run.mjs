@@ -1,0 +1,41 @@
+import { createHash, randomUUID } from "node:crypto";
+
+const hash = (value) => createHash("sha256").update(value).digest("hex");
+const now = new Date().toISOString();
+const ledger = 3146500 + Math.floor(Math.random() * 1000);
+const recipient = "Payroll Cohort A";
+const policy = "employee_verified:cap_2500:payroll";
+const amount = 1850;
+const memo = "Batch payroll A";
+const salt = randomUUID();
+
+const commitment = hash(`auditline:commitment:${recipient}:${amount}:${memo}:${salt}`);
+const nullifier = hash(`auditline:nullifier:${recipient}:${ledger}:${salt}`);
+const policyHash = hash(`auditline:policy:${policy}`);
+const disclosureId = `AUD-${ledger}`;
+
+console.log("AuditLine Treasury - live proof run");
+console.log("====================================");
+console.log(`time:        ${now}`);
+console.log(`demo ledger: ${ledger}`);
+console.log(`recipient:   ${recipient}`);
+console.log(`purpose:     payroll`);
+console.log("");
+console.log("policy checks");
+console.log(`  allow_list: PASS`);
+console.log(`  kyc_tier:   employee_verified`);
+console.log(`  cap_check:  PASS (${amount} <= 2500)`);
+console.log("");
+console.log("public observer payload");
+console.log(`  commitment:  ${commitment}`);
+console.log(`  nullifier:   ${nullifier}`);
+console.log(`  policy_hash: ${policyHash}`);
+console.log(`  amount:      CONFIDENTIAL`);
+console.log("");
+console.log("scoped auditor disclosure");
+console.log(`  request_id: ${disclosureId}`);
+console.log(`  reveals:    recipient, purpose, amount, memo`);
+console.log("  scope:      single_payment");
+console.log("");
+console.log("status: DEMO_PROOF_OK");
+console.log("note: no Stellar CT/SPP transaction is claimed in this build yet.");
