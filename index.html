@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuditLine Treasury</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="rail" aria-label="AuditLine navigation">
+        <div class="brand">
+          <div class="brand-mark">AL</div>
+          <div>
+            <strong>AuditLine</strong>
+            <span>Confidential treasury</span>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Workspace tabs">
+          <button class="tab is-active" data-tab="desk" title="Treasury desk">Treasury</button>
+          <button class="tab" data-tab="policy" title="Recipient and cap policy">Policy</button>
+          <button class="tab" data-tab="ledger" title="Public ledger view">Public Ledger</button>
+          <button class="tab" data-tab="auditor" title="Selective disclosure">Auditor</button>
+          <button class="tab" data-tab="rwa" title="RWA controls">RWA</button>
+        </nav>
+        <div class="network-card">
+          <span>Network</span>
+          <strong>Stellar Testnet Demo</strong>
+          <small>CT/SPP-ready simulation</small>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Enterprise, Compliance and RWA - sub-lane 1A</p>
+            <h1>Policy-gated confidential settlement</h1>
+          </div>
+          <div class="top-actions">
+            <button id="resetDemo" class="ghost">Reset</button>
+            <button id="seedPayroll" class="primary">Run Payroll Batch</button>
+          </div>
+        </header>
+
+        <section class="metrics" aria-label="Treasury metrics">
+          <article>
+            <span>Private TVL</span>
+            <strong id="metricTvl">$128,450</strong>
+            <small>Readable to operator only</small>
+          </article>
+          <article>
+            <span>Allowed recipients</span>
+            <strong id="metricAllowed">0</strong>
+            <small>Policy registry</small>
+          </article>
+          <article>
+            <span>Public leakage</span>
+            <strong>0 amounts</strong>
+            <small>Observer sees hashes only</small>
+          </article>
+          <article>
+            <span>Audit queue</span>
+            <strong id="metricAudits">0</strong>
+            <small>Scoped disclosures</small>
+          </article>
+        </section>
+
+        <section id="desk" class="view is-visible">
+          <div class="grid two">
+            <form id="paymentForm" class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Payment composer</p>
+                  <h2>Confidential transfer</h2>
+                </div>
+                <span class="status" id="policyStatus">Policy ready</span>
+              </div>
+              <label>
+                Recipient
+                <select id="recipientSelect"></select>
+              </label>
+              <label>
+                Purpose
+                <select id="purpose">
+                  <option value="payroll">Payroll</option>
+                  <option value="vendor">Vendor settlement</option>
+                  <option value="grant">Grant disbursement</option>
+                  <option value="rwa_coupon">RWA coupon</option>
+                </select>
+              </label>
+              <label>
+                Amount USD
+                <input id="amount" type="number" min="1" step="1" value="1250" />
+              </label>
+              <label>
+                Disclosure memo
+                <input id="memo" type="text" value="August confidential payroll" />
+              </label>
+              <button class="primary wide" type="submit">Create Confidential Payment</button>
+              <p class="hint">The demo generates a commitment, nullifier and auditor-scoped record. The public ledger never receives the plaintext amount.</p>
+            </form>
+
+            <div class="panel visual-panel">
+              <canvas id="flowCanvas" width="720" height="420" aria-label="Confidential treasury flow diagram"></canvas>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Operator-readable book</p>
+                <h2>Private treasury movements</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Recipient</th>
+                    <th>Purpose</th>
+                    <th>Amount</th>
+                    <th>Policy</th>
+                    <th>Commitment</th>
+                  </tr>
+                </thead>
+                <tbody id="operatorRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="policy" class="view">
+          <div class="grid two">
+            <form id="recipientForm" class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Identity policy</p>
+                  <h2>Allow-list recipient</h2>
+                </div>
+              </div>
+              <label>
+                Name
+                <input id="newName" type="text" value="Andes Robotics SRL" />
+              </label>
+              <label>
+                Stellar address
+                <input id="newAddress" type="text" value="GANDES7KYC4TESTNETCONFIDENTIAL" />
+              </label>
+              <label>
+                Max transfer USD
+                <input id="newLimit" type="number" min="1" value="10000" />
+              </label>
+              <label>
+                KYC tier
+                <select id="newTier">
+                  <option>business_verified</option>
+                  <option>employee_verified</option>
+                  <option>investor_accredited</option>
+                </select>
+              </label>
+              <button class="primary wide" type="submit">Add To Policy Registry</button>
+            </form>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Policy registry</p>
+                  <h2>Allowed counterparties</h2>
+                </div>
+              </div>
+              <div id="recipientCards" class="cards"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="ledger" class="view">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Public observer</p>
+                <h2>What the chain reveals</h2>
+              </div>
+              <span class="status good">Amounts hidden</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ledger</th>
+                    <th>Commitment</th>
+                    <th>Nullifier</th>
+                    <th>Recipient policy hash</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="publicRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="auditor" class="view">
+          <div class="grid two">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Disclosure requests</p>
+                  <h2>Scoped audit queue</h2>
+                </div>
+              </div>
+              <div id="auditQueue" class="audit-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Auditor view</p>
+                  <h2>Revealed records</h2>
+                </div>
+              </div>
+              <pre id="disclosureOutput" class="disclosure">No disclosure selected.</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="rwa" class="view">
+          <div class="grid two">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Permissioned asset controls</p>
+                  <h2>RWA module map</h2>
+                </div>
+              </div>
+              <div class="control-list">
+                <label><input type="checkbox" checked /> Identity verifier required before transfer</label>
+                <label><input type="checkbox" checked /> Compliance contract checks create/transfer/burn</label>
+                <label><input type="checkbox" checked /> Address freeze and partial freeze available</label>
+                <label><input type="checkbox" checked /> Lost wallet recovery requires verified investor claim</label>
+                <label><input type="checkbox" /> Emergency pause enabled for this asset</label>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Asset snapshot</p>
+                  <h2>Tokenized invoice pool</h2>
+                </div>
+                <span class="status">ERC-3643 aligned</span>
+              </div>
+              <dl class="kv">
+                <div><dt>Asset</dt><dd>LATAM SME Receivables 2026-A</dd></div>
+                <div><dt>Issuer</dt><dd>AuditLine SPV Ltd.</dd></div>
+                <div><dt>Eligible holders</dt><dd>Accredited + KYB verified</dd></div>
+                <div><dt>Transfer rule</dt><dd>Sender and recipient must pass identity + jurisdiction checks</dd></div>
+                <div><dt>Privacy rule</dt><dd>Settlement amount confidential; policy decision public</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
