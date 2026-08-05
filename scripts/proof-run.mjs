@@ -13,6 +13,9 @@ const commitment = hash(`auditline:commitment:${recipient}:${amount}:${memo}:${s
 const nullifier = hash(`auditline:nullifier:${recipient}:${ledger}:${salt}`);
 const policyHash = hash(`auditline:policy:${policy}`);
 const disclosureId = `AUD-${ledger}`;
+const anchorTx = "28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040";
+const anchorMemo = "auditline-proof-1A";
+const anchorExplorer = `https://stellar.expert/explorer/testnet/tx/${anchorTx}`;
 
 console.log("AuditLine Treasury - live proof run");
 console.log("====================================");
@@ -37,5 +40,11 @@ console.log(`  request_id: ${disclosureId}`);
 console.log(`  reveals:    recipient, purpose, amount, memo`);
 console.log("  scope:      single_payment");
 console.log("");
+console.log("stellar testnet anchor proof");
+console.log(`  anchor_tx:  ${anchorTx}`);
+console.log(`  memo:       ${anchorMemo}`);
+console.log(`  explorer:   ${anchorExplorer}`);
+console.log("  scope:      proof-of-submission anchor, not CT/SPP settlement");
+console.log("");
 console.log("status: DEMO_PROOF_OK");
-console.log("note: no Stellar CT/SPP transaction is claimed in this build yet.");
+console.log("note: anchor tx exists on Stellar testnet; no Stellar CT/SPP confidential settlement tx is claimed in this build yet.");

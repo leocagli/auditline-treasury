@@ -64,6 +64,12 @@ scoped auditor disclosure
   reveals:    recipient, purpose, amount, memo
   scope:      single_payment
 
+stellar testnet anchor proof
+  anchor_tx:  28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040
+  memo:       auditline-proof-1A
+  explorer:   https://stellar.expert/explorer/testnet/tx/28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040
+  scope:      proof-of-submission anchor, not CT/SPP settlement
+
 status: DEMO_PROOF_OK
 anchor_tx: 28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040
 note: anchor tx exists on Stellar testnet; no Stellar CT/SPP confidential settlement tx is claimed in this build yet.

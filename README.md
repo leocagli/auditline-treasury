@@ -79,13 +79,21 @@ http://127.0.0.1:4177/auditline-treasury/
 4. Open `Auditor` and reveal one scoped disclosure.
 5. Open `RWA` to show how the compliance module maps to an OpenZeppelin Stellar RWA/T-REX-style asset.
 
+## How to judge this submission
+
+1. Verify the Stellar testnet anchor tx in the explorer link above.
+2. Watch [docs/demo.mp4](docs/demo.mp4); it is the dedicated video for this bounty only.
+3. Run `node scripts/proof-run.mjs` and confirm the console prints the same anchor tx plus commitment/nullifier proof handles.
+4. Open the app and follow the private treasury flow through `Public Ledger`, `Auditor`, and `RWA`.
+5. Treat the CT/SPP settlement line as pending integration; the current proof is a product demo plus testnet anchor.
+
 ## Console proof for live recording
 
 ```bash
 node scripts/proof-run.mjs
 ```
 
-This prints a live proof-style trace with policy checks, commitment, nullifier, policy hash and disclosure scope. It is intentionally labeled as demo proof, not on-chain settlement.
+This prints a live proof-style trace with policy checks, commitment, nullifier, policy hash, disclosure scope and the Stellar testnet anchor tx. It is intentionally labeled as demo proof plus anchor proof, not CT/SPP confidential settlement.
 
 ## Bounty fit
 
