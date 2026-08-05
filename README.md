@@ -10,10 +10,28 @@ Demo video: [docs/demo.mp4](docs/demo.mp4)
 
 Proof: [PROOF.md](PROOF.md)
 
+## Stellar testnet transaction proof
+
+This repo includes a **real Stellar testnet anchor transaction** for the bounty submission proof trail.
+
+| Field | Value |
+| --- | --- |
+| Network | Stellar testnet |
+| Purpose | Public anchor proving this demo submission has an associated on-chain transaction record |
+| Transaction hash | `28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040` |
+| Memo | `auditline-proof-1A` |
+| Explorer | https://stellar.expert/explorer/testnet/tx/28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040 |
+| Source | `GB4DOMJK324GPPZKAKVW2WZCS2B2DP35MVB6ZOTKS2G4FJNOA4VGIJLA` |
+| Destination | `GBMH5NDZEJ6NQAR5ENUSNH2K7TCTC5NSYQ6EDXULSPD4P4BIC3PUFEGC` |
+| Amount | `2.0000000 XLM` |
+
+Scope note: this is a real Stellar testnet anchor transaction for proof-of-submission. It is **not** claimed as a Stellar Confidential Token or Stellar Private Payments confidential settlement transaction.
+
 ## Proof summary
 
 | Proof artifact | Link / command | Status |
 | --- | --- | --- |
+| Stellar testnet anchor tx | `28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040` | Confirmed |
 | Demo video | [docs/demo.mp4](docs/demo.mp4) | Ready |
 | Console proof | `node scripts/proof-run.mjs` | Reproducible |
 | Public observer hiding amount | `Public Ledger` tab | Ready |
@@ -31,9 +49,9 @@ Proof: [PROOF.md](PROOF.md)
 
 ## Transaction proof status
 
-Current status: **demo proof, not on-chain CT/SPP settlement yet**.
+Current status: **demo proof plus real Stellar testnet anchor transaction; not on-chain CT/SPP settlement yet**.
 
-The app currently models the confidential transaction surface with deterministic browser crypto so the product flow is judgeable without unstable RPC or preview SDK issues. No Stellar Confidential Token or Stellar Private Payments transaction hash is claimed in this version.
+The app currently models the confidential transaction surface with deterministic browser crypto so the product flow is judgeable without unstable RPC or preview SDK issues. The transaction hash above anchors the submission on Stellar testnet. No Stellar Confidential Token or Stellar Private Payments settlement transaction hash is claimed in this version.
 
 The intended production replacement is:
 

@@ -8,9 +8,25 @@
 | Demo video | [docs/demo.mp4](docs/demo.mp4) |
 | Reproducible console proof | `node scripts/proof-run.mjs` |
 | Browser demo | `index.html` |
+| Stellar testnet anchor tx | `28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040` |
 | On-chain CT/SPP tx hash | Not claimed yet |
 
-This repository currently provides **demo proof**, not a live Stellar Confidential Token or Stellar Private Payments transaction hash.
+This repository provides **demo proof plus a real Stellar testnet anchor transaction**. It does not claim a live Stellar Confidential Token or Stellar Private Payments confidential settlement transaction hash.
+
+## Stellar testnet anchor transaction
+
+| Field | Value |
+| --- | --- |
+| Network | Stellar testnet |
+| Purpose | Public transaction anchor for this bounty submission |
+| Transaction hash | `28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040` |
+| Memo | `auditline-proof-1A` |
+| Explorer | https://stellar.expert/explorer/testnet/tx/28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040 |
+| Source | `GB4DOMJK324GPPZKAKVW2WZCS2B2DP35MVB6ZOTKS2G4FJNOA4VGIJLA` |
+| Destination | `GBMH5NDZEJ6NQAR5ENUSNH2K7TCTC5NSYQ6EDXULSPD4P4BIC3PUFEGC` |
+| Amount | `2.0000000 XLM` |
+
+Scope: this transaction proves an on-chain Stellar testnet record tied to the demo submission. It is not a confidential CT/SPP payment settlement.
 
 ## What the proof demonstrates
 
@@ -49,7 +65,8 @@ scoped auditor disclosure
   scope:      single_payment
 
 status: DEMO_PROOF_OK
-note: no Stellar CT/SPP transaction is claimed in this build yet.
+anchor_tx: 28620f8e7159b983bf70fc5e499b53f97da818922bb45cd7ed3b3ed534af8040
+note: anchor tx exists on Stellar testnet; no Stellar CT/SPP confidential settlement tx is claimed in this build yet.
 ```
 
 ## Submission honesty
