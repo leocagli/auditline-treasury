@@ -6,6 +6,8 @@ AuditLine is a policy-gated confidential treasury desk. It demonstrates a regula
 
 Repository: https://github.com/leocagli/auditline-treasury
 
+Demo video: [docs/demo.mp4](docs/demo.mp4)
+
 ## What is working now
 
 - Enterprise treasury UI for private payroll, vendor settlement and RWA coupon flows.
