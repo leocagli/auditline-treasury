@@ -146,3 +146,7 @@ This is an event-ready browser demo with deterministic Web Crypto commitments. T
 - Stellar Confidential Tokens developer preview: https://stellar.org/blog/developers/developer-preview-confidential-tokens-on-stellar
 - Nethermind Stellar Private Payments: https://github.com/NethermindEth/stellar-private-payments
 - OpenZeppelin Stellar RWA: https://docs.openzeppelin.com/stellar-contracts/tokens/rwa/rwa
+
+## License
+
+MIT. See [LICENSE](LICENSE).
