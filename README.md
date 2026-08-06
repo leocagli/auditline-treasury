@@ -47,6 +47,20 @@ Scope note: this is a real Stellar testnet anchor transaction for proof-of-submi
 | Scoped disclosure | `Auditor` tab | Ready |
 | Stellar CT/SPP tx hash | Not claimed | Pending real integration |
 
+## Screenshots
+
+Treasury operator flow after running a payroll batch:
+
+![AuditLine treasury flow](docs/screenshots/treasury-flow.png)
+
+Public ledger view with plaintext amounts hidden:
+
+![AuditLine public ledger](docs/screenshots/public-ledger.png)
+
+Scoped auditor disclosure for one selected payment:
+
+![AuditLine scoped disclosure](docs/screenshots/scoped-disclosure.png)
+
 ## What is working now
 
 - Enterprise treasury UI for private payroll, vendor settlement and RWA coupon flows.
