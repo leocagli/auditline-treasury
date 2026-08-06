@@ -33,6 +33,16 @@ function shortHash(value) {
   return `${value.slice(0, 10)}...${value.slice(-8)}`;
 }
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#039;",
+  }[char]));
+}
+
 async function digest(input) {
   const bytes = new TextEncoder().encode(input);
   const hash = await crypto.subtle.digest("SHA-256", bytes);
@@ -54,14 +64,14 @@ function switchTab(id) {
 
 function renderRecipients() {
   const select = document.getElementById("recipientSelect");
-  select.innerHTML = state.recipients.map((r) => `<option value="${r.id}">${r.name} - ${r.tier}</option>`).join("");
+  select.innerHTML = state.recipients.map((r) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)} - ${escapeHtml(r.tier)}</option>`).join("");
 
   document.getElementById("recipientCards").innerHTML = state.recipients.map((r) => `
     <article class="card">
-      <strong>${r.name}</strong>
-      <p class="hash">${r.address}</p>
+      <strong>${escapeHtml(r.name)}</strong>
+      <p class="hash">${escapeHtml(r.address)}</p>
       <span class="pill ${r.allowed ? "" : "deny"}">${r.allowed ? "ALLOW" : "BLOCK"}</span>
-      <span class="pill">${r.tier}</span>
+      <span class="pill">${escapeHtml(r.tier)}</span>
       <span class="pill">cap ${money(r.limit)}</span>
     </article>
   `).join("");
@@ -74,11 +84,11 @@ function renderLedger() {
 
   document.getElementById("operatorRows").innerHTML = state.ledger.map((tx) => `
     <tr>
-      <td>${tx.time}</td>
-      <td>${tx.recipientName}</td>
-      <td>${tx.purpose}</td>
+      <td>${escapeHtml(tx.time)}</td>
+      <td>${escapeHtml(tx.recipientName)}</td>
+      <td>${escapeHtml(tx.purpose)}</td>
       <td>${money(tx.amount)}</td>
-      <td><span class="pill">${tx.policy}</span></td>
+      <td><span class="pill">${escapeHtml(tx.policy)}</span></td>
       <td class="hash">${shortHash(tx.commitment)}</td>
     </tr>
   `).join("") || `<tr><td colspan="6">No private movements yet.</td></tr>`;
@@ -96,8 +106,8 @@ function renderLedger() {
   document.getElementById("auditQueue").innerHTML = state.disclosures.map((item) => `
     <article class="audit-item">
       <div>
-        <strong>${item.requestId}</strong>
-        <p>${item.reason}</p>
+        <strong>${escapeHtml(item.requestId)}</strong>
+        <p>${escapeHtml(item.reason)}</p>
         <p class="hash">${shortHash(item.commitment)}</p>
       </div>
       <button class="ghost" data-disclose="${item.txId}">${item.revealed ? "View" : "Reveal"}</button>

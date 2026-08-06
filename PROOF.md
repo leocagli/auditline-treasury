@@ -13,6 +13,17 @@
 
 This repository provides **demo proof plus a real Stellar testnet anchor transaction**. It does not claim a live Stellar Confidential Token or Stellar Private Payments confidential settlement transaction hash.
 
+## Verification checklist
+
+| Check | Expected result |
+| --- | --- |
+| Open explorer link | Transaction hash resolves on Stellar testnet |
+| Confirm memo | Memo is `auditline-proof-1A` |
+| Run console proof | Output ends with `status: DEMO_PROOF_OK` |
+| Open `Public Ledger` | Plaintext payment amount is not shown |
+| Open `Auditor` | One selected payment can be disclosed without revealing unrelated rows |
+| Review source | Privacy handles are generated with Web Crypto / SHA-256 in the browser demo |
+
 ## Stellar testnet anchor transaction
 
 | Field | Value |
@@ -34,6 +45,15 @@ Scope: this transaction proves an on-chain Stellar testnet record tied to the de
 - The public observer payload contains a commitment, nullifier and policy hash.
 - The plaintext amount is replaced by `CONFIDENTIAL` in the public view.
 - A scoped auditor disclosure can reveal one payment without exposing the whole treasury book.
+
+## Evidence boundaries
+
+This proof is intentionally split into two parts:
+
+- **On-chain evidence:** the Stellar testnet anchor transaction above proves a public transaction record associated with this submission.
+- **Product evidence:** the browser app and console script prove the bounty workflow, privacy surface and disclosure model.
+
+The current build does not provide a live CT/SPP settlement hash. That line is explicitly marked as not claimed so judges can evaluate the prototype without confusing the anchor transaction with confidential settlement.
 
 ## Reproduce
 

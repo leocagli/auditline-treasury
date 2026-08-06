@@ -10,6 +10,15 @@ Demo video: [docs/demo.mp4](docs/demo.mp4)
 
 Proof: [PROOF.md](PROOF.md)
 
+## Judge in 3 minutes
+
+1. Watch the dedicated demo video: [docs/demo.mp4](docs/demo.mp4).
+2. Verify the Stellar testnet anchor transaction in the explorer link below.
+3. Run `node scripts/proof-run.mjs` and confirm the console proof prints the same anchor tx.
+4. Open the app, click `Run Payroll Batch`, then compare `Treasury`, `Public Ledger` and `Auditor`.
+
+The key result: the operator can manage a compliant treasury payment, the public observer sees commitments/nullifiers/policy hashes, and an auditor can reveal one scoped record without exposing the entire treasury book.
+
 ## Stellar testnet transaction proof
 
 This repo includes a **real Stellar testnet anchor transaction** for the bounty submission proof trail.
@@ -46,6 +55,23 @@ Scope note: this is a real Stellar testnet anchor transaction for proof-of-submi
 - Public ledger view where amounts are replaced by `CONFIDENTIAL`.
 - Scoped auditor disclosure for a single payment.
 - RWA module map aligned with OpenZeppelin Stellar RWA / T-REX concepts.
+
+## Technical architecture
+
+| Layer | Current implementation | Production replacement |
+| --- | --- | --- |
+| Policy registry | Browser state with allow-list, KYC tier and transfer caps | Stellar/Soroban compliance contract and identity registry |
+| Private payment object | SHA-256 commitment, nullifier and policy hash generated with Web Crypto | Stellar Confidential Tokens or Nethermind Stellar Private Payments |
+| Public observer view | Commitment/nullifier/policy hash table with amount marked `CONFIDENTIAL` | On-chain events emitted by CT/SPP contracts or pool |
+| Audit disclosure | Single-payment JSON opening stored locally | Permissioned disclosure flow with auditor key / viewing policy |
+| RWA controls | UI module map for identity, freeze, recovery and transfer rules | OpenZeppelin Stellar RWA modules |
+
+## Security and quality notes
+
+- User-entered recipient data is escaped before being rendered into the DOM.
+- Demo state is local-only through `localStorage`; no server or private key is required.
+- Console proof uses fresh entropy on each run, so commitments and nullifiers change while the anchor tx remains stable.
+- The repo intentionally avoids claiming a CT/SPP settlement hash until a real privacy primitive is integrated.
 
 ## Transaction proof status
 
